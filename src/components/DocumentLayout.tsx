@@ -61,8 +61,8 @@ export const baseMetadata: Metadata = {
 
 export const baseViewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#121110" },
+    { media: "(prefers-color-scheme: light)", color: "#f1f0e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1310" },
   ],
 };
 
@@ -85,10 +85,10 @@ export default function DocumentLayout({
   locale: "es" | "en";
 }) {
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning className={`${mona.variable} ${bricolage.variable} ${jetbrainsMono.variable}`}>
       <body
         suppressHydrationWarning
-        className={`${mona.variable} ${bricolage.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+        className="font-sans antialiased"
       >
         <script
           type="application/ld+json"

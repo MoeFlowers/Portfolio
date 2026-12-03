@@ -4,6 +4,7 @@ import RouteContact from "@/components/RouteContact";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import TrackedLink from "@/components/TrackedLink";
+import { method } from "@/data/home";
 
 const description = "Sistemas de gestión, automatización y sitios web para comercios y equipos en Venezuela.";
 
@@ -23,7 +24,7 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      <SiteHeader current="services" contactHref="#contact" />
+      <SiteHeader current="services" />
       <main id="main-content" className="site-wrap">
         <section className="site-hero route-hero">
           <div>
@@ -44,8 +45,16 @@ export default function ServicesPage() {
           </ul>
         </section>
         <section className="site-section" aria-labelledby="process-title">
-          <h2 id="process-title">Cómo trabajamos</h2>
-          <p className="lede">Primero revisamos tu proceso y qué necesitas resolver. Definimos el alcance y te muestro una primera versión para probarla con tu equipo.</p>
+          <h2 id="process-title">Cómo trabajo</h2>
+          <p className="lede">Cinco etapas con un entregable claro en cada una. Tu equipo prueba el prototipo en su operación antes de la entrega completa.</p>
+          <ol className="experience-list method-list">
+            {method.map(({ title, text, deliverable }, i) => (
+              <li key={title}>
+                <p className="stack">{String(i + 1).padStart(2, "0")}</p>
+                <div><h3>{title}</h3><p>{text}</p><p className="deliverable"><span>Entregable</span>{deliverable}</p></div>
+              </li>
+            ))}
+          </ol>
         </section>
         <RouteContact initialIntent="project" />
       </main>

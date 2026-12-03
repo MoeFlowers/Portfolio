@@ -3,16 +3,14 @@
    Regla de movimiento: el contenido se ve aunque falle el JS o el navegador no soporte animaciones
    ligadas al scroll; el movimiento se añade encima y se apaga con prefers-reduced-motion. */
 
-body:has(.home) { background: #f1f0e8; }
-.dark body:has(.home) { background: #0c1310; }
-
 .home {
   /* Paleta Billete: papel, tinta verde casi negra y un solo acento verde dinero.
      El verde marca acción y estado "cobrado"; no se usa para subidas o bajadas de cifras. */
-  --paper: #f1f0e8; --sunk: #e5e5da; --ink: #10201a; --ink-2: #3d4a43; --ink-3: #56625b;
-  --line: #d3d5c8; --control: #87908a; --accent: #1d6a46; --on-accent: #ffffff;
+  /* Los colores base vienen de globals.css (:root y .dark); aquí solo se renombran y se añade la banda */
+  --paper: var(--background); --sunk: var(--surface); --ink: var(--foreground); --ink-2: var(--muted); --ink-3: var(--muted-2);
+  --accent: var(--action); --on-accent: var(--on-action);
   --band: #10201a; --band-ink: #e9efe7; --band-ink-2: #b3c0b8; --band-line: #24352d;
-  --ease: cubic-bezier(.22, .8, .24, 1); --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
   --display: var(--font-bricolage), var(--font-mona), sans-serif;
 
   min-height: 100vh;
@@ -25,8 +23,6 @@ body:has(.home) { background: #f1f0e8; }
   transition: background-color .4s var(--ease), color .4s var(--ease);
 
   .dark & {
-    --paper: #0c1310; --sunk: #141d19; --ink: #e5ece5; --ink-2: #bcc8c0; --ink-3: #97a59c;
-    --line: #22302a; --control: #5a6a61; --accent: #5cc08a; --on-accent: #0c1310;
     --band: #e5ece5; --band-ink: #10201a; --band-ink-2: #3d4a43; --band-line: #c6d0c8;
   }
 

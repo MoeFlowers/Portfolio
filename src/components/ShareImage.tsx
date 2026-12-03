@@ -14,12 +14,12 @@ export function createShareImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#121110",
-          color: "#f3ebdd",
+          background: "#10201a",
+          color: "#e9efe7",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 28, color: "#ff7781" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 28, color: "#5cc08a" }}>
           Venezuela · Remoto
         </div>
         <div style={{ display: "flex", fontSize: 72, fontWeight: 700, marginTop: 24, lineHeight: 1.1 }}>
@@ -30,12 +30,12 @@ export function createShareImage() {
             display: "flex",
             fontSize: 40,
             marginTop: 12,
-            color: "#c9c1b3",
+            color: "#b3c0b8",
           }}
         >
           {site.role}
         </div>
-        <div style={{ display: "flex", gap: 48, marginTop: 64, fontSize: 27, borderTop: "2px solid #ff7781", paddingTop: 24 }}>
+        <div style={{ display: "flex", gap: 48, marginTop: 64, fontSize: 27, borderTop: "2px solid #5cc08a", paddingTop: 24 }}>
           Aplicaciones web · APIs · Automatización
         </div>
       </div>

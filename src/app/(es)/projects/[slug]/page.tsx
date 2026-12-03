@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { FiArrowLeft, FiGithub, FiExternalLink, FiClock, FiUser, FiCheck } from "react-icons/fi";
 import { projects, getProject } from "@/data/projects";
 import { site } from "@/data/site";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import TechChip from "@/components/ui/TechChip";
+import TrackedLink from "@/components/TrackedLink";
 
 interface CaseStudyProps {
   params: Promise<{ slug: string }>;
@@ -42,160 +41,74 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
 
   return (
     <>
-      <SiteHeader />
-      <main id="main-content" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent-soft transition-colors mb-10"
-        >
-          <FiArrowLeft aria-hidden="true" />
-          Volver a proyectos
-        </Link>
-
-        {/* Encabezado */}
-        <header>
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent dark:text-accent-soft mb-3">
-            {project.category}
-          </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white text-balance">
-            {project.title}
-          </h1>
-          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">{project.summary}</p>
-
-          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-            <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
-              <FiUser aria-hidden="true" className="text-accent" />
-              <dt className="sr-only">Rol</dt>
-              <dd>{project.role}</dd>
-            </div>
-            <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
-              <FiClock aria-hidden="true" className="text-accent" />
-              <dt className="sr-only">Duración</dt>
-              <dd>{project.duration}</dd>
-            </div>
-          </dl>
-
-          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tecnologías utilizadas">
-            {project.technologies.map((tech) => (
-              <li key={tech}>
-                <TechChip tech={tech} />
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            {project.liveLink && (
-              <a
-                href={project.liveLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full bg-accent text-white hover:bg-accent-hover transition-colors"
-              >
-                <FiExternalLink aria-hidden="true" />
-                Ver demo en vivo
-              </a>
-            )}
-            {project.githubLink && (
-              <a
-                href={project.githubLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full border border-zinc-300 dark:border-white/15 text-zinc-700 dark:text-zinc-300 hover:border-accent hover:text-accent dark:hover:text-accent-soft transition-colors"
-              >
-                <FiGithub aria-hidden="true" />
-                Ver código
-              </a>
+      <SiteHeader current="project" />
+      <main id="main-content" className="site-wrap case-page">
+        <section className="site-hero route-hero">
+          <div>
+            <Link href="/#casos" className="text-action">Volver a los casos</Link>
+            <p className="intro-line">{project.category}</p>
+            <h1>{project.title}</h1>
+            <p className="lede">{project.summary}</p>
+            <dl className="case-facts">
+              <div><dt>Rol</dt><dd>{project.role}</dd></div>
+              <div><dt>Año</dt><dd>{project.duration}</dd></div>
+              <div><dt>Tecnologías</dt><dd>{project.technologies.join(" · ")}</dd></div>
+            </dl>
+            {(project.liveLink || project.githubLink) && (
+              <div className="hero-actions">
+                {project.liveLink && <a href={project.liveLink} className="site-button">Abrir la demo</a>}
+                {project.githubLink && <a href={project.githubLink} className="site-button secondary">Ver el código</a>}
+              </div>
             )}
           </div>
-        </header>
+        </section>
 
-        {/* Imagen principal */}
-        <div className="relative mt-12 aspect-video rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10">
-          <Image
-            src={project.image}
-            alt={`Captura del proyecto ${project.title}`}
-            fill
-            priority
-            sizes="(max-width: 896px) 100vw, 896px"
-            className="object-cover"
-          />
-        </div>
+        {project.shot && (
+          <div className="case-shot">
+            <Image src={project.shot.src} alt={`Captura de ${project.title}`} width={project.shot.width} height={project.shot.height} sizes="(max-width: 1200px) 100vw, 1200px" priority />
+          </div>
+        )}
 
-        {/* Resultados */}
-        <section aria-labelledby="results-heading" className="mt-14">
-          <h2 id="results-heading" className="font-display text-2xl font-bold text-zinc-900 dark:text-white mb-6">
-            Resultados
-          </h2>
-          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <section aria-labelledby="results-heading" className="site-section">
+          <h2 id="results-heading">Resultados</h2>
+          <dl className="case-results">
             {project.results.map(({ value, label }) => (
-              <div
-                key={label}
-                className="flex flex-col p-6 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03]"
-              >
-                <dd className="font-mono text-3xl font-semibold text-accent dark:text-accent-soft">
-                  {value}
-                </dd>
-                <dt className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{label}</dt>
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        {/* Problema */}
-        <section aria-labelledby="problem-heading" className="mt-14">
-          <h2 id="problem-heading" className="font-display text-2xl font-bold text-zinc-900 dark:text-white mb-4">
-            El problema
-          </h2>
-          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">{project.problem}</p>
+        <section aria-labelledby="problem-heading" className="site-section case-text">
+          <h2 id="problem-heading">El problema</h2>
+          <p>{project.problem}</p>
         </section>
 
-        {/* Solución */}
-        <section aria-labelledby="solution-heading" className="mt-14">
-          <h2 id="solution-heading" className="font-display text-2xl font-bold text-zinc-900 dark:text-white mb-4">
-            La solución
-          </h2>
-          <ul className="space-y-3">
-            {project.solution.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-zinc-600 dark:text-zinc-400">
-                <FiCheck aria-hidden="true" className="mt-1 shrink-0 text-accent" />
-                {item}
-              </li>
-            ))}
+        <section aria-labelledby="solution-heading" className="site-section case-text">
+          <h2 id="solution-heading">La solución</h2>
+          <ul className="dash-list">
+            {project.solution.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </section>
 
-        {/* Aprendizajes */}
         {project.learnings && project.learnings.length > 0 && (
-          <section aria-labelledby="learnings-heading" className="mt-14">
-            <h2 id="learnings-heading" className="font-display text-2xl font-bold text-zinc-900 dark:text-white mb-4">
-              Qué aprendí
-            </h2>
-            <ul className="space-y-3">
-              {project.learnings.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-zinc-600 dark:text-zinc-400">
-                  <FiCheck aria-hidden="true" className="mt-1 shrink-0 text-accent" />
-                  {item}
-                </li>
-              ))}
+          <section aria-labelledby="learnings-heading" className="site-section case-text">
+            <h2 id="learnings-heading">Qué aprendí</h2>
+            <ul className="dash-list">
+              {project.learnings.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </section>
         )}
 
-        {/* CTA */}
-        <div className="mt-16 p-8 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.03] text-center">
-          <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-white">
-            ¿Necesitas algo parecido?
-          </h2>
-          <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-            Cuéntame tu caso y te propongo una solución.
-          </p>
-          <Link
-            href="/servicios#contact"
-            className="mt-5 inline-block px-7 py-3 text-sm font-semibold rounded-full bg-accent text-white hover:bg-accent-hover transition-colors"
-          >
-            Escribirme
-          </Link>
-        </div>
+        <section aria-labelledby="cta-heading" className="site-section case-cta">
+          <h2 id="cta-heading">¿Necesitas algo parecido?</h2>
+          <div className="hero-actions">
+            <TrackedLink href={site.whatsapp} event="portfolio_contact" targetName="project" className="site-button">Escribir por WhatsApp</TrackedLink>
+            <Link href="/servicios#contact" className="site-button secondary">Ver servicios</Link>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </>
