@@ -4,6 +4,8 @@ export const site = {
   // Cambiar por el dominio propio cuando esté conectado en Vercel
   url: "https://portfolio-eosin-theta-40.vercel.app",
   email: "moeflowers2@gmail.com",
+  whatsapp: "https://wa.me/584225594556",
+  whatsappLabel: "+58 422-559-45-56",
   github: "https://github.com/MoeFlowers",
   linkedin: "https://www.linkedin.com/in/moeflowers-dev/",
   location: "Venezuela · Remoto",

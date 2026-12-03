@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Mona_Sans, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/react";
 import { site } from "@/data/site";
@@ -9,6 +9,14 @@ const mona = Mona_Sans({
   subsets: ["latin"],
   variable: "--font-mona",
   display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+  // Eje óptico: en tamaños grandes la letra se cierra y el título de la portada cabe en cuatro líneas
+  axes: ["opsz"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -80,7 +88,7 @@ export default function DocumentLayout({
     <html lang={locale} suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${mona.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+        className={`${mona.variable} ${bricolage.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
         <script
           type="application/ld+json"
