@@ -22,7 +22,10 @@ export interface Project {
   duration: string;
   githubLink?: string;
   liveLink?: string;
+  /** Tarjeta para compartir en redes (Open Graph). */
   image: string;
+  /** Captura real del producto; si no hay, la ficha no muestra imagen. */
+  shot?: { src: string; width: number; height: number };
   category: string;
   featured: boolean;
 }
@@ -59,6 +62,7 @@ export const projects: Project[] = [
     githubLink: "https://github.com/MoeFlowers/ordo",
     liveLink: "https://control-deudas-nine.vercel.app",
     image: "/images/projects/Ordo.png",
+    shot: { src: "/images/work/ordo/web.webp", width: 1440, height: 900 },
     category: "Full-Stack",
     featured: true,
   },

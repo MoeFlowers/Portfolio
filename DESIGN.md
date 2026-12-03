@@ -1,11 +1,20 @@
 # Dirección de diseño
 
-Marfil, carbón y rojo, con Mona Sans. ENERGY 2 / RHYTHM 2 / MOTION 1. El rojo marca el foco y las acciones. El retrato profesional acompaña el texto y el avatar de GitHub mantiene su identidad propia.
+Paleta **Billete**: papel, tinta verde casi negra y un solo acento verde dinero. Encaja con el nicho (software para negocios que cobran en dólares y bolívares) sin caer en el azul de plantilla. ENERGY 2 / RHYTHM 3 / MOTION 2.
 
-La composición editorial abre con la propuesta y los accesos a empleo y clientes. El retrato aparece al lado en escritorio y después de los accesos en móvil. Una composición centrada en capacidades quedaría para el perfil profesional, donde la prioridad es leer experiencia y descargar el CV.
+| Token (`globals.css`) | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `--background` | #f1f0e8 | #0c1310 | papel |
+| `--surface` | #e5e5da | #141d19 | fondos de capturas |
+| `--foreground` | #10201a | #e5ece5 | texto y reglas fuertes |
+| `--muted` / `--muted-2` | #3d4a43 / #56625b | #bcc8c0 / #97a59c | texto secundario |
+| `--line` / `--control` | #d3d5c8 / #87908a | #22302a / #5a6a61 | líneas y bordes de controles |
+| `--action` | #1d6a46 | #5cc08a | acciones, foco, estado activo |
 
-Las capacidades usan filas con una descripción y su stack. Los proyectos usan las capturas existentes. La ruta 3D es opcional y la portada funciona sin WebGL.
+El verde marca acción y estado; no se usa para subidas o bajadas de cifras. Todas las parejas de texto pasan AA. La portada (`home.css`) lee estos mismos tokens y solo añade la banda 3D invertida.
 
-Los tokens claros y oscuros viven en globals.css. El formulario muestra validación asociada a cada campo, envío en curso, confirmación o error con correo alternativo. Los controles tienen foco visible y respetan movimiento reducido.
+Tipografía: Bricolage Grotesque (con eje óptico) para títulos y Mona Sans para el texto. Motivo: subrayado de marcador que se dibuja bajo palabras clave y bajo el enlace activo.
 
-En la navegación, la página actual lleva un subrayado rojo y se identifica con `aria-current`. Los errores del formulario aparecen junto al campo tras la interacción. El área de mensaje crece verticalmente hasta un límite y conserva cinco filas iniciales como alternativa.
+Composición: la portada abre con casos reales (capturas de Mostrador, Vitrina y Ordo), cifras verificables, la banda de web 3D, el método en cinco etapas (diagnóstico, primera versión, calidad, prueba del prototipo y entrega completa), experiencia según el CV y contacto por WhatsApp. Perfil, servicios y fichas de proyecto usan la misma barra, tokens y tipografía. Las fichas solo muestran capturas reales; si no hay, no muestran imagen. La ruta `/3d` es un estudio aparte con su propio estilo.
+
+Movimiento: scroll suave solo con ratón o trackpad; animaciones ligadas al scroll dentro de `@supports` y `prefers-reduced-motion: no-preference`, así el contenido siempre se ve sin ellas. Foco visible en todos los controles; la página actual se marca con `aria-current`. El formulario valida junto a cada campo y ofrece correo alternativo si falla el envío.

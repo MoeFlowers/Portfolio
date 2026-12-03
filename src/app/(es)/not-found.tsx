@@ -1,21 +1,25 @@
 import Link from "next/link";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
-      <p className="font-mono text-sm uppercase tracking-[0.25em] text-accent mb-4">Error 404</p>
-      <h1 className="font-display text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-white mb-4">
-        Esta página no existe
-      </h1>
-      <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-8 max-w-md">
-        El enlace puede estar roto o la página fue movida.
-      </p>
-      <Link
-        href="/"
-        className="px-7 py-3 text-sm font-semibold rounded-full bg-accent text-white hover:bg-accent-hover transition-colors duration-200"
-      >
-        Volver al inicio
-      </Link>
-    </main>
+    <>
+      <SiteHeader />
+      <main id="main-content" className="site-wrap">
+        <section className="site-hero route-hero">
+          <div>
+            <p className="intro-line">Error 404</p>
+            <h1>Esta página no existe</h1>
+            <p className="lede">El enlace puede estar roto o la página cambió de lugar.</p>
+            <div className="hero-actions">
+              <Link href="/" className="site-button">Volver al inicio</Link>
+              <Link href="/#casos" className="site-button secondary">Ver los casos</Link>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

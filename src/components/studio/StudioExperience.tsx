@@ -28,7 +28,7 @@ export default function StudioExperience({ variant }: { variant?: StudioVariant 
         <p className="lede">Un espacio interactivo modelado en Blender y diseñado para recorrerlo desde el navegador.</p>
         <div className="hero-actions">
           {reduced && <button type="button" className="site-button" onClick={() => setOpen(true)}>Abrir versión animada</button>}
-          <Link href="/#projects" className="text-action">Ver proyectos</Link>
+          <Link href="/#casos" className="text-action">Ver los casos</Link>
         </div>
         <div className="case-image mt-6 max-w-3xl">
           <Image src="/3d/v2/f_000.webp" alt="Escritorio del estudio, renderizado en Blender" fill sizes="(min-width: 800px) 768px, 100vw" />

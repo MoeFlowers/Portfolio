@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes";
+import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/data/site";
 import { trackPortfolioEvent } from "@/lib/analytics";
 
@@ -72,7 +72,7 @@ export default function HomeHeader() {
         <a className="btn btn-acc" href={site.whatsapp} onClick={() => trackPortfolioEvent("portfolio_contact", "project")}>
           Escribir por WhatsApp
         </a>
-        <ThemeButton />
+        <ThemeToggle />
         <button
           type="button"
           className="icon-btn menu-btn"
@@ -91,32 +91,5 @@ export default function HomeHeader() {
         </button>
       </div>
     </header>
-  );
-}
-
-function ThemeButton() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const dark = mounted && resolvedTheme === "dark";
-
-  return (
-    <button
-      type="button"
-      className="icon-btn"
-      aria-label={dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
-      onClick={() => setTheme(dark ? "light" : "dark")}
-    >
-      <svg viewBox="0 0 20 20" aria-hidden="true">
-        {dark ? (
-          <>
-            <circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.5 1.5M14.5 14.5 16 16M4 16l1.5-1.5M14.5 5.5 16 4" stroke="currentColor" strokeWidth="1.6" />
-          </>
-        ) : (
-          <path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        )}
-      </svg>
-    </button>
   );
 }
