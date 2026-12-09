@@ -17,7 +17,7 @@ export default function SiteHeader({ locale = "es", current }: HeaderProps) {
       <a className="skip-link" href="#main-content">{en ? "Skip to content" : "Saltar al contenido"}</a>
       <header className="site-header">
         <div className="site-wrap site-nav">
-          <Link href="/" className="site-signature">{site.name}</Link>
+          <Link href="/" className="site-signature" translate="no">{site.name}</Link>
           <nav aria-label={en ? "Main navigation" : "Navegación principal"}>
             <Link href="/#casos" lang="es">{en ? "Case studies" : "Casos"}</Link>
             <Link href="/servicios" lang="es" aria-current={current === "services" ? "page" : undefined}>Servicios</Link>

@@ -7,7 +7,7 @@ import "lenis/dist/lenis.css";
 /**
  * Scroll con inercia solo con ratón o trackpad. En pantallas táctiles y con
  * prefers-reduced-motion se deja el scroll nativo. Las anclas internas usan la misma inercia
- * y compensan la barra fija.
+ * y compensan la barra fija con el scroll-padding-top de <html>.
  */
 export default function SmoothScroll() {
   useEffect(() => {
@@ -29,8 +29,9 @@ export default function SmoothScroll() {
       const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
       if (!target) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { offset: -76, duration: 1.1 });
-      else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 76, behavior: reduce ? "auto" : "smooth" });
+      // La compensación de la barra fija sale de scroll-padding-top en <html> (globals.css)
+      if (lenis) lenis.scrollTo(target, { duration: 1.1 });
+      else target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
       history.replaceState(null, "", a.hash);
     };
     document.addEventListener("click", onClick);

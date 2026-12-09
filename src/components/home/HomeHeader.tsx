@@ -61,10 +61,10 @@ export default function HomeHeader() {
   return (
     <header className={`home-header${scrolled || open ? " scrolled" : ""}${away && !open ? " away" : ""}`}>
       <div className="wrap bar">
-        <a className="brand" href="#inicio">{site.name}</a>
+        <a className="brand" href="#inicio" translate="no">{site.name}</a>
         <nav className={`nav${open ? " open" : ""}`} id="nav" aria-label="Principal">
           {sections.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined} onClick={() => setOpen(false)}>
+            <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>
               {label}
             </a>
           ))}

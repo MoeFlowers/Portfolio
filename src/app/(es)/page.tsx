@@ -25,7 +25,7 @@ export default function Home() {
           <div>
             <p className="hello">
               <Image src="/images/retrato.webp" alt="" width={88} height={88} priority />
-              {site.name}, ingeniero en sistemas en Venezuela
+              <span><span translate="no">{site.name}</span>, ingeniero en sistemas en Venezuela</span>
             </p>
             <h1 id="h1" className="disp" aria-label="Software para negocios que cobran en dólares y bolívares.">
               <span className="ln" aria-hidden="true"><span>Software para</span></span>
@@ -70,7 +70,7 @@ export default function Home() {
                 priority
               />
             </div>
-            <figcaption>Mostrador y Vitrina, capturas reales</figcaption>
+            <figcaption><span translate="no">Mostrador</span> y <span translate="no">Vitrina</span>, capturas reales</figcaption>
           </figure>
         </section>
 
@@ -93,7 +93,7 @@ export default function Home() {
           <article className="case" id="c-mostrador">
             <div className="case-head reveal">
               <span className="n tab">01</span>
-              <h3 className="disp">Mostrador</h3>
+              <h3 className="disp" translate="no">Mostrador</h3>
               <span className="tag">Carnicería con frutería · cliente real · 2026</span>
             </div>
             <div className="split">
@@ -119,7 +119,7 @@ export default function Home() {
           <article className="case" id="c-vitrina">
             <div className="case-head reveal">
               <span className="n tab">02</span>
-              <h3 className="disp">Vitrina</h3>
+              <h3 className="disp" translate="no">Vitrina</h3>
               <span className="tag">Catálogos con pedidos por WhatsApp · producto propio · 2026</span>
             </div>
             <div className="gallery curtain" style={{ marginTop: 28 }}>
@@ -150,7 +150,7 @@ export default function Home() {
           <article className="case" id="c-ordo">
             <div className="case-head reveal">
               <span className="n tab">03</span>
-              <h3 className="disp">Ordo</h3>
+              <h3 className="disp" translate="no">Ordo</h3>
               <span className="tag">Finanzas personales · en uso · 2026</span>
             </div>
             <div className="split rev">

@@ -45,13 +45,16 @@
   .home-header { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color .2s, transform .35s var(--ease), background-color .4s var(--ease); }
   .home-header.scrolled { border-color: var(--line); }
   .home-header.away { transform: translateY(-100%); }
+  /* Con foco de teclado dentro, la barra vuelve aunque se esté bajando.
+     :focus-visible y no :focus-within: tras un clic el enlace conserva el foco y la barra no se escondería. */
+  .home-header.away:has(:focus-visible) { transform: none; }
   .bar { height: 68px; display: flex; align-items: center; gap: 24px; }
   .brand { font-weight: 700; font-size: 17px; text-decoration: none; margin-right: auto; }
   .nav { display: flex; gap: 2px; }
   .nav a { position: relative; text-decoration: none; padding: 10px; font-size: 15px; color: var(--ink-2); transition: color .15s; }
   .nav a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ease); }
-  .nav a:hover, .nav a[aria-current="true"] { color: var(--ink); }
-  .nav a:hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
+  .nav a:hover, .nav a[aria-current="location"] { color: var(--ink); }
+  .nav a:hover::after, .nav a[aria-current="location"]::after { transform: scaleX(1); transform-origin: left; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 650; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .2s var(--ease), background-color .2s, border-color .2s, filter .2s; }
   .btn:active { transform: scale(.97); }
   .btn-acc { background: var(--accent); color: var(--on-accent); }
@@ -60,6 +63,8 @@
   .btn-line:hover { border-color: var(--ink); }
   .icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
   .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn { transition: border-color .15s, background-color .15s; }
+  .icon-btn:hover { border-color: var(--control); background: var(--sunk); }
   .menu-btn { display: none; }
 
   /* ---------- Inicio ---------- */
@@ -92,14 +97,14 @@
   .proof a:hover small { color: var(--accent); }
 
   /* ---------- Casos ---------- */
-  .sec { padding-top: 128px; scroll-margin-top: 0; }
+  .sec { padding-top: 128px; }
   .kicker { margin: 0 0 14px; font-size: 15px; color: var(--ink-3); }
-  .sec-title { margin: 0; font-size: clamp(36px, 4.2vw, 56px); line-height: 1; font-weight: 800; max-width: 18ch; }
+  .sec-title { text-wrap: balance; margin: 0; font-size: clamp(36px, 4.2vw, 56px); line-height: 1; font-weight: 800; max-width: 18ch; }
   .case { margin-top: 72px; }
   .case + .case { margin-top: 128px; }
   .case-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
   .case-head .n { font-size: 15px; color: var(--accent); font-weight: 700; }
-  .case-head h3 { margin: 0; font-size: clamp(30px, 3vw, 42px); font-weight: 800; line-height: 1.05; }
+  .case-head h3 { text-wrap: balance; margin: 0; font-size: clamp(30px, 3vw, 42px); font-weight: 800; line-height: 1.05; }
   .case-head .tag { font-size: 14px; color: var(--ink-3); }
   .gallery .main { position: relative; background: var(--sunk); border-radius: 8px; overflow: hidden; aspect-ratio: 16/10; }
   .gallery .main img { object-fit: cover; object-position: top left; transition: opacity .45s var(--ease), transform .7s var(--ease); }
@@ -140,7 +145,7 @@
   .band-card img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; transition: transform .6s var(--ease); }
   .band-card:first-child img { aspect-ratio: 4/3; }
   .band-card:hover img, .band-card:focus-visible img { transform: scale(1.04); }
-  .band-card h3 { margin: 16px 0 0; font-size: 22px; font-weight: 750; }
+  .band-card h3 { text-wrap: balance; margin: 16px 0 0; font-size: 22px; font-weight: 750; }
   .band-card p { margin: 6px 0 0; font-size: 15px; color: var(--band-ink-2); line-height: 1.5; }
   .band-card .go { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 650; background: linear-gradient(var(--band-line), var(--band-line)) no-repeat 0 100% / 100% 1px; padding-bottom: 2px; }
   .band-card:hover .go { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 100% 2px; }
@@ -154,7 +159,7 @@
   .method > li { display: flex; flex-direction: column; padding: 24px 24px 4px 0; }
   .method > li + li { padding-left: 24px; border-left: 1px solid var(--line); }
   .method .step { font-size: 14px; font-weight: 700; color: var(--accent); }
-  .method h3 { margin: 10px 0 0; font-family: var(--display); font-size: 22px; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; }
+  .method h3 { text-wrap: balance; margin: 10px 0 0; font-family: var(--display); font-size: 22px; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; }
   .method p { margin: 10px 0 0; color: var(--ink-2); font-size: 15.5px; }
   .method .deliv { margin-top: auto; padding-top: 18px; font-size: 15px; color: var(--ink); }
   .method .deliv span { display: block; font-size: 13px; color: var(--ink-3); margin-bottom: 2px; }
@@ -162,7 +167,7 @@
   .roles { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--ink); }
   .roles > li { display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--line); }
   .roles .when { margin: 3px 0 0; font-size: 15px; color: var(--ink-3); }
-  .roles h3 { margin: 0; font-size: 20px; font-weight: 650; line-height: 1.3; }
+  .roles h3 { text-wrap: balance; margin: 0; font-size: 20px; font-weight: 650; line-height: 1.3; }
   .roles .org { margin: 4px 0 0; font-size: 15px; color: var(--ink-3); }
   .roles ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--ink-2); font-size: 16px; }
   .roles ul li { position: relative; padding-left: 20px; }
@@ -171,7 +176,7 @@
 
   /* ---------- Contacto y pie ---------- */
   .contact { margin-top: 128px; border-top: 1px solid var(--ink); padding-block: 72px 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: end; }
-  .contact h2 { margin: 0; font-size: clamp(40px, 5vw, 72px); line-height: .98; font-weight: 800; }
+  .contact h2 { text-wrap: balance; margin: 0; font-size: clamp(40px, 5vw, 72px); line-height: .98; font-weight: 800; }
   .contact .ctas { margin-top: 0; justify-content: flex-end; }
   .contact .alt { margin: 18px 0 0; text-align: right; font-size: 15px; color: var(--ink-2); }
   .home-footer { padding-block: 28px 40px; font-size: 14px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
