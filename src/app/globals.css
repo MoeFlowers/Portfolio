@@ -16,6 +16,7 @@
 /* Paleta Billete (ver DESIGN.md): papel, tinta verde casi negra y un solo acento verde dinero.
    Fuente única de los colores: la portada (.home) también lee estas variables. */
 :root {
+  color-scheme: light;
   --background: #f1f0e8;
   --foreground: #10201a;
   --muted: #3d4a43;
@@ -29,6 +30,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #0c1310;
   --foreground: #e5ece5;
   --muted: #bcc8c0;
@@ -40,8 +42,15 @@
   --on-action: #0c1310;
 }
 
+/* Una sola fuente para compensar la barra fija: anclas, foco con Tab y Lenis leen scroll-padding */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+/* En móvil la barra de las páginas internas baja la navegación a una segunda fila */
+@media (max-width: 679px) {
+  html:has(.site-header) { scroll-padding-top: 108px; }
 }
 
 body {
@@ -49,11 +58,6 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-}
-
-/* Compensa la altura del navbar sticky al navegar por anclas */
-section[id] {
-  scroll-margin-top: 5.5rem;
 }
 
 ::selection {
@@ -186,6 +190,8 @@ section[id] {
 }
 
 .icon-btn svg { width: 18px; height: 18px; }
+.icon-btn { transition: border-color .15s, background-color .15s; }
+.icon-btn:hover { border-color: var(--control); background: var(--surface); }
 
 .site-hero {
   display: grid;
@@ -255,6 +261,7 @@ section[id] {
 }
 
 .site-section h2 {
+  text-wrap: balance;
   margin-bottom: 1.25rem;
   font-family: var(--font-bricolage), var(--font-mona), sans-serif;
   font-size: clamp(2rem, 4.2vw, 3.5rem);
